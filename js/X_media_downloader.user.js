@@ -588,7 +588,7 @@ dayjs.extend(dayjs_plugin_utc);
         if (css) btn.classList.add(css);
     };
 
-    const TITLE_PREFIXES = ['[↓]', '[√]'];
+    const TITLE_PREFIXES = ['[↓]', '[✓]'];
     const getBaseTitle = () => {
         let title = document.title;
         for (const prefix of TITLE_PREFIXES) {
@@ -933,7 +933,7 @@ dayjs.extend(dayjs_plugin_utc);
                 const filename = generateFilename(filenameElements, mediaInfo.typeLabel, 1, mediaInfo.ext);
                 await downloadBlobAsFile(blob, filename, cell, bookmarkPromise);
                 markPostAsDownloadedIndexedDB(filenameElements.postId);
-                setDownloadTitle('[√]');
+                setDownloadTitle('[✓]');
                 setTimeout(() => {
                     status(btn_down, 'completed');
                     if (enableDownloadHistorySync && !isAppleMobile) clickBookmarkButton(cell);
@@ -958,7 +958,7 @@ dayjs.extend(dayjs_plugin_utc);
                     }
                 }
                 markPostAsDownloadedIndexedDB(filenameElements.postId);
-                setDownloadTitle('[√]');
+                setDownloadTitle('[✓]');
                 setTimeout(() => {
                     status(btn_down, 'completed');
                     if (enableDownloadHistorySync && !isAppleMobile) clickBookmarkButton(cell);
