@@ -588,6 +588,20 @@ dayjs.extend(dayjs_plugin_utc);
         if (css) btn.classList.add(css);
     };
 
+    const TITLE_PREFIXES = ['[↓]', '[√]'];
+    const getBaseTitle = () => {
+        let title = document.title;
+        for (const prefix of TITLE_PREFIXES) {
+            if (title.startsWith(prefix)) {
+                return title.slice(prefix.length);
+            }
+        }
+        return title;
+    };
+    const setDownloadTitle = (prefix) => {
+        document.title = prefix + getBaseTitle();
+    };
+
     const getValidMediaElements = (cell) => {
         let validImages = [], validVideos = [], validGifs = [];
 
@@ -919,12 +933,14 @@ dayjs.extend(dayjs_plugin_utc);
                 const filename = generateFilename(filenameElements, mediaInfo.typeLabel, 1, mediaInfo.ext);
                 await downloadBlobAsFile(blob, filename, cell, bookmarkPromise);
                 markPostAsDownloadedIndexedDB(filenameElements.postId);
+                setDownloadTitle('[√]');
                 setTimeout(() => {
                     status(btn_down, 'completed');
                     if (enableDownloadHistorySync && !isAppleMobile) clickBookmarkButton(cell);
                 }, 300);
             } else {
                 console.error("[TMD] downloadMedia: 単一ファイルダウンロードに失敗しました（Blobがnull）。");
+                setDownloadTitle('');
                 status(btn_down, 'failed');
                 setTimeout(() => status(btn_down, 'download'), 3000);
             }
@@ -942,12 +958,14 @@ dayjs.extend(dayjs_plugin_utc);
                     }
                 }
                 markPostAsDownloadedIndexedDB(filenameElements.postId);
+                setDownloadTitle('[√]');
                 setTimeout(() => {
                     status(btn_down, 'completed');
                     if (enableDownloadHistorySync && !isAppleMobile) clickBookmarkButton(cell);
                 }, 300);
             } else {
                 console.error(`[TMD] downloadMedia: 複数ファイルダウンロードの一部でフェッチに失敗しました。取得成功数: ${blobs.length}/${mediaCount}`);
+                setDownloadTitle('');
                 status(btn_down, 'failed');
                 setTimeout(() => status(btn_down, 'download'), 3000);
             }
@@ -997,12 +1015,14 @@ dayjs.extend(dayjs_plugin_utc);
             if (btn_down.classList.contains('loading')) return;
             let buttonStateBeforeClick = btn_down.classList.contains('completed') ? 'completed' : 'download';
             status(btn_down, 'loading');
+            setDownloadTitle('[↓]');
 
             const mainTweetUrl = getMainTweetUrl(cell);
             const filenameElements = getTweetFilenameElements(mainTweetUrl, cell);
             if (!filenameElements) {
                 console.error("[TMD] btn_down.onclick: ツイート情報 (postId) の取得に失敗しました。");
                 alert("ツイート情報を取得できませんでした。");
+                setDownloadTitle('');
                 status(btn_down, 'download');
                 return;
             }
@@ -1013,6 +1033,7 @@ dayjs.extend(dayjs_plugin_utc);
                     if (!getAlreadyBookmarkedMessage()) {
                         status(btn_down, 'completed');
                         markPostAsDownloadedIndexedDB(filenameElements.postId);
+                        setDownloadTitle('');
                         return;
                     }
                 }
@@ -1025,6 +1046,7 @@ dayjs.extend(dayjs_plugin_utc);
             if (mediaUrls.length === 0) {
                 console.warn("[TMD] btn_down.onclick: 抽出されたメディアURLが0件です。ダウンロードを中断します。");
                 alert(getNoImageMessage());
+                setDownloadTitle('');
                 status(btn_down, 'download');
                 return;
             }
