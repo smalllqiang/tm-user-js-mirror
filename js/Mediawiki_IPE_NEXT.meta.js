@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Mediawiki IPE NEXT
 // @namespace    https://github.com/smalllqiang
-// @version      0.1.0
+// @version      0.2.0
 // @description  Mediawiki使用IPE Next工具
 // @author       smalllqiang
 // @match        *://*/*

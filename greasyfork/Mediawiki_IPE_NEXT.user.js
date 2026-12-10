@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Mediawiki IPE NEXT
 // @namespace    https://github.com/smalllqiang
-// @version      0.1.2
+// @version      0.2.0
 // @description  Mediawiki使用IPE Next工具
 // @author       smalllqiang
 // @match        *://*/*
@@ -21,7 +21,20 @@
     const w = typeof unsafeWindow !== "undefined" ? unsafeWindow : window;
 
     const STORAGE_KEY = "ipeNext.enabledSites";
+    const USE_V1_KEY = "ipeNext.useV1";
     const DEFAULT_SITES = ["mediawiki.org", "moegirl.org.cn", "thwiki.cc"];
+    const IPE_NEXT_URL =
+        "https://cdn.jsdelivr.net/npm/@inpageedit/core/dist/index.js";
+    const IPE_V1_URL =
+        "https://cdn.jsdelivr.net/npm/@inpageedit/core@canary/dist/index.js";
+
+    function useV1() {
+        return Boolean(GM_getValue(USE_V1_KEY, false));
+    }
+
+    function setUseV1(value) {
+        GM_setValue(USE_V1_KEY, Boolean(value));
+    }
 
     function getEnabledSites() {
         let list = GM_getValue(STORAGE_KEY, null);
@@ -91,11 +104,12 @@
             if (typeof w.jQuery !== "undefined") {
                 clearInterval(interval);
                 const script = document.createElement("script");
-                script.src =
-                    "https://cdn.jsdelivr.net/npm/@inpageedit/core/dist/index.js";
+                script.src = useV1() ? IPE_V1_URL : IPE_NEXT_URL;
                 script.type = "module";
                 document.body.appendChild(script);
-                console.log("[IPE NEXT] 正在加载...");
+                console.log(
+                    "[IPE] 正在加载 " + (useV1() ? "1.0" : "NEXT") + "...",
+                );
             } else if (count > 100) {
                 clearInterval(interval);
                 console.error("[IPE NEXT] 等待jQuery加载超时");
@@ -244,6 +258,12 @@
             });
         }
         GM_registerMenuCommand("管理启用网站列表...", openManager);
+
+        const v1State = useV1() ? "已启用" : "已关闭";
+        GM_registerMenuCommand("使用1.0 (" + v1State + ")", () => {
+            setUseV1(!useV1());
+            location.reload();
+        });
     }
 
     function isMediaWikiPage() {
