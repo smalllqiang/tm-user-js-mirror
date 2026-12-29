@@ -13,5 +13,6 @@ Tampermonkey用戶腳本鏡像.
 - [QQ外鏈自動跳轉](https://cdn.jsdelivr.net/gh/smalllqiang/tm-user-js-mirror@main/js/QQ_external_link_auto_jump.user.js)
 - [THB增強](https://cdn.jsdelivr.net/gh/smalllqiang/tm-user-js-mirror@main/js/THBWiki_enhance.user.js)
 - [網頁正則搜索](https://cdn.jsdelivr.net/gh/smalllqiang/tm-user-js-mirror@main/js/Web_regex_search.user.js)
+- [DeepSeek Enter 換行](https://cdn.jsdelivr.net/gh/smalllqiang/tm-user-js-mirror@main/js/DeepSeek_enter_newline.user.js)
 - [片假名終結者](https://update.greasyfork.org/scripts/33268/Katakana%20Terminator.user.js)
 - [TimerHooker]()
